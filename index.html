@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090a12">
+<title>EMBERFALL 3D — Tro Tàn Huyền Thoại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<!-- Bộ biểu tượng SVG sắc nét -->
+<svg id="sprite-sheet" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+<defs>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M19.5 4.5 9.5 14.5M14.5 3.5l6 .5-.5 6-9.5 9.5-4.5-4.5z" fill="currentColor" fill-opacity=".24"/><path d="M19.5 4.5 9 15M6 12.5l5.5 5.5M5.2 18.8l3.3-3.3M3.8 20.2a1.4 1.4 0 1 1 0-2 1.4 1.4 0 0 1 0 2z"/></symbol>
+  <symbol id="i-bow" viewBox="0 0 24 24"><path d="M6.5 3.5C15.5 4.5 19.5 8.5 20.5 17.5M6.5 3.5 20.5 17.5"/><path d="M4.5 19.5 17 7M14.5 6.8l3-.3-.3 3"/><path d="M4 17l2.5 2.5L4.5 20"/></symbol>
+  <symbol id="i-staff" viewBox="0 0 24 24"><path d="M5 20 14.5 10.5"/><circle cx="17" cy="7" r="3.6" fill="currentColor" fill-opacity=".35"/><path d="M17 1.8v1.6M22.2 7h-1.6M13.5 3.5l1.1 1.1M20.5 10.5l-1.1-1.1"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-armor" viewBox="0 0 24 24"><path d="M8.5 4 4 6.5l1.8 4.2L8 9.8V20h8V9.8l2.2.9L20 6.5 15.5 4a3.5 3.5 0 0 1-7 0z" fill="currentColor" fill-opacity=".2"/><path d="M12 7v13M8 13h8"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="6.5" ry="6"/><path d="M9.5 8 12 4l2.5 4-2.5 2.2z" fill="currentColor" fill-opacity=".4"/></symbol>
+  <symbol id="i-amulet" viewBox="0 0 24 24"><path d="M7.5 3.5C7.5 8 10 10.5 12 10.5S16.5 8 16.5 3.5"/><path d="M12 10.5 16.5 15 12 21l-4.5-6z" fill="currentColor" fill-opacity=".35"/></symbol>
+  <symbol id="i-charm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="currentColor" fill-opacity=".18"/><path d="m12 7 1.6 3.4L17 12l-3.4 1.6L12 17l-1.6-3.4L7 12l3.4-1.6z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-potion-hp" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v4.3L6 15.5A4.8 4.8 0 0 0 10.2 21h3.6a4.8 4.8 0 0 0 4.2-5.5l-4.5-7.7V3.5"/><path d="M7.6 14.5h8.8l1.2 2a3.3 3.3 0 0 1-3 4.1H9.4a3.3 3.3 0 0 1-3-4.1z" fill="#ff5464" fill-opacity=".85" stroke="none"/><path d="M10.5 16.2h3M12 14.7v3" stroke="#fff" stroke-width="1.6"/></symbol>
+  <symbol id="i-potion-mp" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v4.3L6 15.5A4.8 4.8 0 0 0 10.2 21h3.6a4.8 4.8 0 0 0 4.2-5.5l-4.5-7.7V3.5"/><path d="M7.6 14.5h8.8l1.2 2a3.3 3.3 0 0 1-3 4.1H9.4a3.3 3.3 0 0 1-3-4.1z" fill="#5aa0ff" fill-opacity=".85" stroke="none"/><circle cx="10.2" cy="17" r="1" fill="#fff" stroke="none"/></symbol>
+  <symbol id="i-whirl" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 8.5 6.2M21 12a9 9 0 0 1-6.2 8.5M12 21a9 9 0 0 1-8.5-6.2M3 12A9 9 0 0 1 9.2 3.5"/><path d="M12 7a5 5 0 0 1 4.8 3.6M12 17a5 5 0 0 1-4.8-3.6"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-slam" viewBox="0 0 24 24"><path d="M12 2v8M8.5 6.5 12 10l3.5-3.5"/><ellipse cx="12" cy="16" rx="9" ry="4"/><path d="M6 16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5M4.5 11.5 2.5 10M19.5 11.5 21.5 10"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 4v11m0 0-2-2.5M6 15l2-2.5M12 6v13m0 0-2-2.5m2 2.5 2-2.5M18 4v11m0 0-2-2.5m2 2.5 2-2.5"/></symbol>
+  <symbol id="i-pierce" viewBox="0 0 24 24"><path d="M2.5 12h18M15.5 7l5 5-5 5M7 9l-2.5 3L7 15"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" opacity=".6"/></symbol>
+  <symbol id="i-frost" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5M5 10.5l3.2.4L7 7.8M19 13.5l-3.2-.4 1.2 3.1"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 5 13h6.5L10 22l9-11h-6.5z" fill="currentColor" fill-opacity=".35"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.5 2.5c1.5 4.5-3 6-2 10.5.3-1.4 1.6-2.5 2.5-3.2 2.2 2.3 3.5 4.5 3.5 7a4.5 4.5 0 0 1-9 0c0-3.2 2.6-5.2 2-9.5-2.4 2-4 5.2-4 8.5a6.5 6.5 0 0 0 13 0c0-4.7-3.4-9.8-6-13.3z" fill="currentColor" fill-opacity=".35"/></symbol>
+  <symbol id="i-volley" viewBox="0 0 24 24"><path d="M3 18 17 4M12 4h5v5M5 10l9 9M14 13v6H8M8 3.5l2.5 2.5M18 13.5l2.5 2.5"/></symbol>
+  <symbol id="i-meteor" viewBox="0 0 24 24"><circle cx="9.5" cy="14.5" r="5.5" fill="currentColor" fill-opacity=".35"/><path d="M13.5 10.5 21 3M11.5 7.5 16.5 2.5M16.5 12.5 21.5 7.5"/><circle cx="8" cy="13.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3 8h9M2 12h13M4 16h7M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8 7V5.5A4 4 0 0 1 16 5.5V7"/><path d="M5 8.5h14l1 11.5H4z" fill="currentColor" fill-opacity=".2"/><path d="M9.5 12.5h5v2.5h-5z"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6.5 4h11a2 2 0 0 1 0 4h-11v11.5a2 2 0 0 0 4 0V18h7.5v1.5a2 2 0 0 1-2 2h-9.5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".18"/><path d="M9 11h5.5M9 14.5h4.5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6 9 4l6 2 5.5-2v14L15 20l-6-2-5.5 2z" fill="currentColor" fill-opacity=".15"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-hero" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity=".2"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></symbol>
+  <symbol id="i-anvil" viewBox="0 0 24 24"><path d="M3 10h18l-3 4h-2.5l1 5H7.5l1-5H5.5L3 10z" fill="currentColor" fill-opacity=".25"/><path d="M10 4l4 4m-2-4 2 2"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".25"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z" fill="currentColor" fill-opacity=".25"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5.5 6.5 9H3.5v6h3L11 18.5z" fill="currentColor" fill-opacity=".2"/><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.8a9 9 0 0 1 0 12.4"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5.5 6.5 9H3.5v6h3L11 18.5z" fill="currentColor" fill-opacity=".2"/><path d="m15.5 9.5 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#ffb830" fill-opacity=".3"/><circle cx="12" cy="12" r="5"/><path d="M12 9.5v5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.6 2.6 0 1 1 3.7 2.4c-.9.4-1.3 1-1.3 2"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" fill="currentColor" fill-opacity=".18"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17 5.5 7l4.5 4 2-5 2 5 4.5-4L20 17z" fill="currentColor" fill-opacity=".3"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5.5 13h13v7h-13zM12 9v11M12 9c-1.5-4-6-3.5-5 0M12 9c1.5-4 6-3.5 5 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.7-7.5-10.2a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8C19.5 15.3 12 20 12 20z" fill="currentColor" fill-opacity=".35"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4z" fill="currentColor" fill-opacity=".35"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor" fill-opacity=".35"/></symbol>
+</defs>
+</svg>
+
+<canvas id="gl"></canvas>
+<div id="world-ui"></div>
+<div id="vignette"></div>
+<div id="hurt"></div>
+<div id="fps" class="hidden">60 FPS</div>
+
+<div id="loading" class="screen">
+  <div class="title-box">
+    <div class="eyebrow">KHỞI TẠO THẾ GIỚI 3D WEBGL</div>
+    <div class="logo">EMBERFALL</div>
+    <div class="sub">ĐANG DỰNG CẢNH QUAN…</div>
+    <div class="load-bar"><i id="load-fill"></i></div>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="plate">
+    <div id="portrait"></div>
+    <div class="bars">
+      <div class="bar hp"><i></i><span></span></div>
+      <div class="bar mp"><i></i><span></span></div>
+      <div class="xp-row">
+        <div class="bar xp"><i></i></div>
+        <span id="xptxt">0 / 30</span>
+      </div>
+    </div>
+    <div id="lvl">1</div>
+    <div id="attr-badge" class="hidden" title="Có điểm tiềm năng chưa cộng (I)">+</div>
+  </div>
+  <div id="meta-row">
+    <div id="gold"><svg class="ic sm gold"><use href="#i-coin"/></svg><span>0</span></div>
+    <div id="zone-pill">Làng Embervale</div>
+    <div id="campfire-pill" class="hidden"><svg class="ic sm amber"><use href="#i-flame"/></svg><span>Đang sưởi ấm</span></div>
+  </div>
+
+  <div id="topright">
+    <div id="mini-wrap" title="Nhấn M để mở bản đồ thế giới">
+      <canvas id="mini" width="176" height="176"></canvas>
+      <div id="mini-tag"><span>M</span></div>
+    </div>
+    <div id="top-tools">
+      <button id="btn-time" title="Chu kỳ ngày / hoàng hôn / đêm"><svg class="ic sm"><use href="#i-compass"/></svg></button>
+      <button id="btn-fx" title="Chế độ đồ họa / Bloom"><svg class="ic sm"><use href="#i-spark"/></svg></button>
+      <button id="btn-mute" title="Bật / tắt âm thanh"><svg class="ic sm"><use href="#i-sound"/></svg></button>
+      <button id="btn-full" title="Toàn màn hình"><svg class="ic sm"><use href="#i-full"/></svg></button>
+    </div>
+    <div id="tracker"></div>
+  </div>
+
+  <div id="bossbar" class="hidden">
+    <div class="name">
+      <svg class="ic sm amber"><use href="#i-crown"/></svg>
+      <span>LÃNH CHÚA TRO</span>
+      <span class="phase-pips"><i></i><i></i><i></i></span>
+    </div>
+    <div class="bar"><i></i></div>
+    <div class="bsub"></div>
+  </div>
+
+  <div id="skills"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="toasts"></div>
+  <div id="cam-hint">Chuột phải kéo xoay góc nhìn · Cuộn để zoom</div>
+  <div id="quickbtns">
+    <button data-p="inv" title="Nhân vật & Hành trang (I)"><svg class="ic"><use href="#i-bag"/></svg></button>
+    <button data-p="quest" title="Nhật ký nhiệm vụ (L)"><svg class="ic"><use href="#i-scroll"/></svg></button>
+    <button data-p="map" title="Bản đồ thế giới (M)"><svg class="ic"><use href="#i-map"/></svg></button>
+    <button data-p="pause" title="Cài đặt & Menu (Esc)"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</div>
+
+<div id="banner"></div>
+<div id="zonebanner"></div>
+
+<div id="dialog" class="hidden">
+  <div class="dwrap">
+    <canvas id="dport" width="84" height="84"></canvas>
+    <div class="dbody">
+      <div class="dname"></div>
+      <div class="dtext"></div>
+      <div class="dchoices"></div>
+      <div class="dhint">Nhấn F / Enter / Space</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel" class="hidden"></div>
+
+<div id="title" class="screen hidden">
+  <div class="title-box">
+    <div class="eyebrow">HÀNH ĐỘNG NHẬP VAI 3D · THREE.JS WEBGL</div>
+    <div class="logo">EMBERFALL</div>
+    <div class="sub">TRO TÀN HUYỀN THOẠI</div>
+    <div class="menu">
+      <button id="btn-continue" class="big"><svg class="ic sm"><use href="#i-play"/></svg>Tiếp tục</button>
+      <button id="btn-new" class="big primary"><svg class="ic sm"><use href="#i-sword"/></svg>Chơi mới</button>
+      <button id="btn-help" class="big ghost"><svg class="ic sm"><use href="#i-help"/></svg>Hướng dẫn</button>
+    </div>
+    <div class="vol">
+      <label><span>Nhạc nền</span><input type="range" id="vol-mus" min="0" max="1" step="0.05" value="0.6"></label>
+      <label><span>Hiệu ứng</span><input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="0.7"></label>
+    </div>
+    <div class="foot">Đồ họa 3D thời gian thực · Bóng đổ &amp; Bloom · Hỗ trợ máy tính &amp; điện thoại</div>
+  </div>
+</div>
+
+<div id="select" class="screen hidden">
+  <div class="sel-head">
+    <div class="eyebrow">KHỞI ĐẦU HÀNH TRÌNH 3D</div>
+    <h2>Chọn nghề nghiệp của bạn</h2>
+  </div>
+  <div class="cards"></div>
+  <button id="btn-back" class="ghost"><svg class="ic sm"><use href="#i-arrow-left"/></svg>Quay lại</button>
+</div>
+
+<div id="death" class="screen hidden">
+  <div class="title-box">
+    <div class="logo red">BẠN ĐÃ GỤC NGÃ</div>
+    <div class="sub">Ngọn lửa của bạn chưa tắt hẳn</div>
+    <div class="menu"><button id="btn-respawn" class="big primary"><svg class="ic sm"><use href="#i-flame"/></svg>Hồi sinh tại làng</button></div>
+    <div class="foot">Mất 10% số vàng hiện có</div>
+  </div>
+</div>
+
+<div id="ending" class="screen hidden">
+  <div class="title-box">
+    <div class="logo gold">CHIẾN THẮNG</div>
+    <div class="sub">Lãnh Chúa Tro đã gục ngã</div>
+    <p class="story">Ngọn lửa nguyền rủa tắt dần nơi Hầm Ngục Tro Tàn. Bình minh rực sáng trở lại trên thung lũng Embervale.<br>Tên tuổi bạn sẽ còn vang vọng mãi — nhưng kho báu và thử thách vẫn đang chờ phía trước.</p>
+    <div id="end-stats" class="end-stats"></div>
+    <div class="menu">
+      <button id="btn-endcont" class="big primary"><svg class="ic sm"><use href="#i-sword"/></svg>Tiếp tục khám phá</button>
+      <button id="btn-endtitle" class="big ghost"><svg class="ic sm"><use href="#i-exit"/></svg>Về màn hình chính</button>
+    </div>
+  </div>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="joy"><div id="stick"></div></div>
+  <div id="tbtns">
+    <button id="tb-atk" class="t-atk"><svg class="ic lg"><use href="#i-sword"/></svg></button>
+    <button id="tb-q" class="t-q">Q</button>
+    <button id="tb-e" class="t-e">E</button>
+    <button id="tb-r" class="t-r">R</button>
+    <button id="tb-roll" class="t-roll"><svg class="ic"><use href="#i-dash"/></svg></button>
+    <button id="tb-f" class="t-f">F</button>
+    <button id="tb-hp" class="t-hp"><svg class="ic"><use href="#i-potion-hp"/></svg></button>
+    <button id="tb-mp" class="t-mp"><svg class="ic"><use href="#i-potion-mp"/></svg></button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
