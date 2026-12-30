@@ -1,0 +1,9 @@
+{
+  "name": "EMBERFALL 3D — Tro Tàn Huyền Thoại",
+  "short_name": "Emberfall 3D",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#07080d",
+  "theme_color": "#090a12",
+  "start_url": "./index.html"
+}
